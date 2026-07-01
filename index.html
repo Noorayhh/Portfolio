@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noor Fatima | Elite Digital Agency</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #020617; /* Deep Slate Navy (Professional) */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8; /* Sky Blue (Cool & Professional) */
+            --accent: #818cf8;  /* Indigo */
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(2, 6, 23, 0.8);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        body::-webkit-scrollbar { width: 10px; }
+        body::-webkit-scrollbar-track { background: var(--bg-color); }
+        body::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.3); border-radius: 5px; }
+        body::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+        
+        /* Particles Background */
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -2; }
+        
+        /* Ambient Glows */
+        .glow-circle {
+            position: fixed; border-radius: 50%; filter: blur(120px); opacity: 0.15; z-index: -1; pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+        @keyframes pulseGlow { 0% { opacity: 0.1; transform: scale(0.9); } 100% { opacity: 0.25; transform: scale(1.1); } }
+        .glow-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--primary); }
+        .glow-2 { bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: var(--accent); }
+
+        /* Mouse Spotlight */
+        #spotlight {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: -1;
+            background: radial-gradient(600px circle at 50% 50%, rgba(56, 189, 248, 0.08), transparent 40%);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 5%; position: relative; z-index: 1; }
+
+        /* Navbar */
+        #header {
+            position: fixed; width: 100%; top: 0; padding: 25px 0; z-index: 1000; transition: all 0.4s ease;
+        }
+        #header.scrolled {
+            background: var(--glass-bg); backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px); padding: 15px 0;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        #header nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Outfit', sans-serif; font-size: 1.8rem; font-weight: 900; letter-spacing: 1px; }
+        .logo span { background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; color: transparent; }
+
+        .nav-links { display: flex; gap: 35px; list-style: none; align-items: center; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s ease; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Buttons */
+        .btn-primary, .btn-outline {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 12px 30px; border-radius: 50px; text-decoration: none;
+            font-weight: 700; font-family: 'Outfit', sans-serif;
+            transition: all 0.3s ease; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary), var(--accent)); color: #fff; box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+        }
+        .btn-primary:hover { box-shadow: 0 15px 40px rgba(129, 140, 248, 0.4); transform: translateY(-3px); }
+        
+        .btn-outline {
+            border: 1px solid rgba(255,255,255,0.2); color: #fff; backdrop-filter: blur(5px);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary); color: var(--primary); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+        }
+
+        /* Hero */
+        #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 80px; }
+        .hero-content { max-width: 900px; }
+        
+        #hero h1 { font-family: 'Outfit', sans-serif; font-size: 4.2rem; line-height: 1.1; margin-bottom: 25px; font-weight: 900; letter-spacing: -1px; text-shadow: 0 10px 30px rgba(56, 189, 248, 0.2); }
+        .glitch-gradient { background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary)); background-size: 200% auto; -webkit-background-clip: text; color: transparent; animation: shine 3s linear infinite; filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.5)); display: inline-block; position: relative; }
+        .glitch-gradient:hover { text-shadow: 0 0 10px rgba(56, 189, 248, 0.8), -3px 0 rgba(255, 255, 255, 0.9), 3px 0 rgba(129, 140, 248, 0.9); animation: shine 3s linear infinite, glitch-anim 0.3s infinite; }
+        
+        .glitch-white { display: inline-block; position: relative; color: #f8fafc; transition: all 0.3s; }
+        .glitch-white:hover { text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), -3px 0 rgba(56, 189, 248, 0.9), 3px 0 rgba(129, 140, 248, 0.9); animation: glitch-anim 0.3s infinite; color: #fff; }
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes glitch-anim { 0% { transform: translate(0) } 20% { transform: translate(-2px, 1px) } 40% { transform: translate(2px, -1px) } 60% { transform: translate(-1px, -2px) } 80% { transform: translate(1px, 2px) } 100% { transform: translate(0) } }
+        
+        #hero p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 50px; max-width: 750px; line-height: 1.8; }
+        .hero-btns { display: flex; gap: 20px; }
+
+        /* Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Sections */
+        section { padding: 100px 0; }
+        .section-header { margin-bottom: 50px; }
+        .section-header h2 { font-family: 'Outfit', sans-serif; font-size: 2.2rem; margin-bottom: 15px; font-weight: 900; text-transform: uppercase; }
+        .section-header h2 span { color: var(--primary); }
+        .section-header p { color: var(--accent); font-family: 'Outfit', sans-serif; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 700; }
+
+        /* Horizontal Scroll Grids */
+        .h-scroll {
+            display: flex; overflow-x: auto; padding-bottom: 40px; gap: 30px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin; scrollbar-color: var(--primary) rgba(255,255,255,0.05);
+            -webkit-overflow-scrolling: touch;
+        }
+        .h-scroll::-webkit-scrollbar { height: 8px; }
+        .h-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.02); border-radius: 4px; }
+        .h-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.5); border-radius: 4px; }
+        .h-scroll::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* Services Item */
+        .service-card {
+            flex: 0 0 350px; scroll-snap-align: start;
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            padding: 45px 35px; border-radius: 12px;
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            transition: all 0.4s ease; transform-style: preserve-3d;
+        }
+        .service-card:hover { border-color: rgba(56, 189, 248, 0.6); background: rgba(255, 255, 255, 0.04); box-shadow: 0 0 30px rgba(56, 189, 248, 0.15); }
+        .service-card .icon { 
+            width: 60px; height: 60px; border-radius: 50%; 
+            background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); margin-bottom: 30px;
+            transform: translateZ(30px);
+        }
+        .service-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; margin-bottom: 15px; transform: translateZ(20px); }
+        .service-card p { color: var(--text-muted); font-size: 1rem; transform: translateZ(10px); }
+
+        /* Portfolio Item */
+        .portfolio-item {
+            flex: 0 0 420px; scroll-snap-align: start;
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px;
+            overflow: hidden; backdrop-filter: blur(12px);
+            transition: all 0.4s ease; transform-style: preserve-3d;
+        }
+        .portfolio-item:hover { border-color: rgba(129, 140, 248, 0.8); box-shadow: 0 20px 50px rgba(129, 140, 248, 0.25); }
+        
+        .item-img-wrapper { overflow: hidden; position: relative; height: 260px; transform: translateZ(20px); }
+        .item-img {
+            width: 100%; height: 100%;
+            background-color: #111; background-size: cover; background-position: center;
+            transition: transform 0.7s ease;
+        }
+        .portfolio-item:hover .item-img { transform: scale(1.05); }
+        
+        #img-vox { background-image: url('assets/voxclone_ui.png'); }
+        #img-kids { background-image: url('assets/kids_learning_ui.png'); }
+        #img-market { background-image: url('assets/olx_clone_ui.png'); }
+        
+        .item-info { padding: 35px; transform: translateZ(30px); }
+        .item-tags { display: flex; gap: 10px; margin-bottom: 20px; }
+        .item-tag { font-family: 'Outfit', sans-serif; font-size: 0.75rem; padding: 5px 12px; border: 1px solid var(--card-border); border-radius: 20px; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        .item-info h4 { font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 15px; }
+        .item-info p { color: var(--text-muted); font-size: 1rem; margin-bottom: 30px; }
+        .view-btn { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 600; font-family: 'Outfit', sans-serif; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        .view-btn:hover { color: var(--accent); }
+
+        /* Footer */
+        footer { padding: 80px 0 40px; text-align: center; border-top: 1px solid var(--card-border); background: linear-gradient(to top, rgba(56, 189, 248, 0.05), transparent); }
+        .footer-content h2 { font-family: 'Outfit', sans-serif; font-size: 2rem; margin-bottom: 20px; font-weight: 900; text-transform: uppercase; }
+        .footer-content h2 span { color: var(--primary); }
+        .footer-content p { color: var(--text-muted); margin-bottom: 50px; font-size: 0.95rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .footer-bottom { margin-top: 80px; padding-top: 30px; border-top: 1px solid var(--card-border); color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+        .footer-bottom .logo { font-size: 1.3rem; }
+
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 3.5rem; letter-spacing: -1px; }
+            #hero p { font-size: 1.1rem; }
+            .nav-links { display: none; }
+            .hero-btns { flex-direction: column; }
+            .footer-bottom { flex-direction: column; gap: 15px; }
+            .service-card { flex: 0 0 280px; }
+            .portfolio-item { flex: 0 0 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+    <div id="spotlight"></div>
+
+    <header id="header">
+        <nav class="container">
+            <div class="logo">NOOR<span>STUDIO</span></div>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Masterpieces</a></li>
+                <li><a href="#contact" class="btn-primary" style="padding: 10px 24px; font-size: 0.8rem;">Let's Talk</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container hero-content">
+                <h1 class="reveal" style="transition-delay: 0.2s;"><span class="glitch-white">Engineering the</span> <br><span class="glitch-gradient">Future of Web</span></h1>
+                <p class="reveal" style="transition-delay: 0.4s;">Architecting high-performance digital ecosystems. Delivering elite UI/UX design, state-of-the-art AI integrations, and scalable web solutions.</p>
+                <div class="hero-btns reveal" style="transition-delay: 0.6s;">
+                    <a href="#portfolio" class="btn-primary">View Masterpieces</a>
+                    <a href="#contact" class="btn-outline">Initiate Project</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p>What I do</p>
+                    <h2>My <span>Arsenal</span></h2>
+                </div>
+                
+                <!-- HORIZONTAL SCROLL GRID -->
+                <div class="h-scroll">
+                    <!-- Service 1 -->
+                    <div class="service-card reveal" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        </div>
+                        <h3>Frontend</h3>
+                        <p>Crafting highly interactive, responsive, and pixel-perfect user interfaces using React, Next.js, and modern CSS.</p>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="service-card reveal" data-tilt data-tilt-glare data-tilt-max-glare="0.2" style="transition-delay: 0.1s;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        </div>
+                        <h3>Backend</h3>
+                        <p>Building robust, secure, and scalable server-side APIs with Node.js, Express, and MongoDB/PostgreSQL.</p>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="service-card reveal" data-tilt data-tilt-glare data-tilt-max-glare="0.2" style="transition-delay: 0.2s;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                        </div>
+                        <h3>Websites</h3>
+                        <p>Designing and developing full-scale websites tailored to your brand, from landing pages to complex web portals.</p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="service-card reveal" data-tilt data-tilt-glare data-tilt-max-glare="0.2" style="transition-delay: 0.3s;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                        </div>
+                        <h3>Apps</h3>
+                        <p>Creating seamless and performant cross-platform mobile applications providing native-like experiences.</p>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="service-card reveal" data-tilt data-tilt-glare data-tilt-max-glare="0.2" style="transition-delay: 0.4s;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        <h3>AI Integrations</h3>
+                        <p>Integrating intelligent features, from language models to voice synthesis, directly into your web products.</p>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="service-card reveal" data-tilt data-tilt-glare data-tilt-max-glare="0.2" style="transition-delay: 0.5s;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        </div>
+                        <h3>E-Commerce</h3>
+                        <p>Developing high-conversion online stores with secure payment gateways and real-time inventory systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p>Case Studies</p>
+                    <h2>Featured <span>Work</span></h2>
+                </div>
+                
+                <!-- HORIZONTAL SCROLL GRID -->
+                <div class="h-scroll">
+                    
+                    <div class="portfolio-item reveal" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
+                        <div class="item-img-wrapper">
+                            <div class="item-img" id="img-vox"></div>
+                        </div>
+                        <div class="item-info">
+                            <div class="item-tags">
+                                <span class="item-tag">AI/ML Core</span>
+                                <span class="item-tag">Python & React</span>
+                            </div>
+                            <h4>VoxClone</h4>
+                            <p>An advanced AI platform that clones anyone's voice with just a 10-second audio sample. Supports both Text-to-Voice and Voice-to-Voice conversion seamlessly.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item reveal" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1" style="transition-delay: 0.2s;">
+                        <div class="item-img-wrapper">
+                            <div class="item-img" id="img-kids"></div>
+                        </div>
+                        <div class="item-info">
+                            <div class="item-tags">
+                                <span class="item-tag">EdTech</span>
+                                <span class="item-tag">Interactive UI</span>
+                            </div>
+                            <h4>Kids Learning App</h4>
+                            <p>An immersive, gamified educational ecosystem designed for early childhood cognitive development and engagement.</p>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item reveal" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1" style="transition-delay: 0.4s;">
+                        <div class="item-img-wrapper">
+                            <div class="item-img" id="img-market"></div>
+                        </div>
+                        <div class="item-info">
+                            <div class="item-tags">
+                                <span class="item-tag">E-Commerce</span>
+                                <span class="item-tag">MERN Stack</span>
+                            </div>
+                            <h4>OLX Clone</h4>
+                            <p>A full-scale digital marketplace engineered for high traffic. Features real-time sockets, secure auth, and instant search.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container footer-content">
+            <h2 class="reveal">Initiate <span>Sequence?</span></h2>
+            <p class="reveal" style="transition-delay: 0.2s;">I am currently available for freelance work and new opportunities. Let's collaborate to build something extraordinary.</p>
+            <div class="hero-btns reveal" style="justify-content: center; margin-top: 2rem; transition-delay: 0.4s;">
+                <a href="mailto:noorfatimarashid11@gmail.com" class="btn-primary">Transmit Signal</a>
+                <a href="https://wa.me/923348520555?text=Hi%20Noor%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20potential%20project." target="_blank" class="btn-outline">WhatsApp</a>
+            </div>
+            
+            <div class="footer-bottom reveal" style="transition-delay: 0.6s;">
+                <div class="logo">NOOR<span>STUDIO</span></div>
+                <p style="margin: 0;">&copy; 2026 Noor Fatima. Engineered with precision.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+    
+    <script>
+        // Hero Animations
+        gsap.from(".logo span", { duration: 1, y: -50, opacity: 0, ease: "bounce" });
+        gsap.from("#hero h1 span", { duration: 1.5, opacity: 0, scale: 0.5, rotationX: 90, ease: "back.out(1.7)" });
+
+        // Particles Background (Snow)
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#ffffff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.6, "random": true, "anim": { "enable": true, "speed": 1, "opacity_min": 0.1, "sync": false } },
+                "size": { "value": 4, "random": true, "anim": { "enable": true, "speed": 2, "size_min": 0.1, "sync": false } },
+                "line_linked": { "enable": false },
+                "move": { "enable": true, "speed": 1.5, "direction": "bottom", "random": true, "straight": false, "out_mode": "out", "bounce": false }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+                "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+            },
+            "retina_detect": true
+        });
+
+        // Scroll Header
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) { header.classList.add('scrolled'); } 
+            else { header.classList.remove('scrolled'); }
+        });
+
+        // Mouse Spotlight
+        const spotlight = document.getElementById('spotlight');
+        window.addEventListener('mousemove', (e) => {
+            spotlight.style.background = `radial-gradient(600px circle at ${e.clientX}px ${e.clientY}px, rgba(56, 189, 248, 0.1), transparent 40%)`;
+        });
+
+        // Magnetic Buttons
+        const magneticBtns = document.querySelectorAll('.btn-primary, .btn-outline');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', function(e) {
+                const position = btn.getBoundingClientRect();
+                const x = e.clientX - position.left - position.width / 2;
+                const y = e.clientY - position.top - position.height / 2;
+                btn.style.transform = `translate(${x * 0.3}px, ${y * 0.5}px)`;
+            });
+            btn.addEventListener('mouseleave', function() {
+                btn.style.transform = `translate(0px, 0px)`;
+            });
+        });
+
+        // Reveal Animation on Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 50;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // initial reveal
+        reveal();
+    </script>
+</body>
+</html>
